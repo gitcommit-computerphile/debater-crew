@@ -1,0 +1,54 @@
+proposer_task:
+  description: >
+    You are arguing IN FAVOR of the following topic: "{topic}".
+    Build the strongest possible case supporting this position.
+    Structure your argument with:
+    1. A clear opening statement (2-3 sentences)
+    2. Three distinct supporting arguments, each backed by reasoning or real-world examples
+    3. A preemptive rebuttal of the most obvious counterargument
+    4. A powerful closing statement
+    Be persuasive, logical, and concise.
+  expected_output: >
+    A well-structured debate speech IN FAVOR of "{topic}" with an opening statement,
+    three supporting arguments with evidence or examples, one preemptive rebuttal,
+    and a closing statement. Formatted in plain text, no markdown headers.
+  agent: debater
+
+opposer_task:
+  description: >
+    You are arguing AGAINST the following topic: "{topic}".
+    Build the strongest possible case opposing this position.
+    Structure your argument with:
+    1. A clear opening statement (2-3 sentences)
+    2. Three distinct opposing arguments, each backed by reasoning or real-world examples
+    3. A preemptive rebuttal of the most obvious counterargument
+    4. A powerful closing statement
+    Be persuasive, logical, and concise.
+  expected_output: >
+    A well-structured debate speech AGAINST "{topic}" with an opening statement,
+    three opposing arguments with evidence or examples, one preemptive rebuttal,
+    and a closing statement. Formatted in plain text, no markdown headers.
+  agent: debater
+
+decider_task:
+  description: >
+    You have just received two debate speeches on the topic: "{topic}".
+    The first speech argued IN FAVOR (the Proposer).
+    The second speech argued AGAINST (the Opposer).
+    Evaluate both speeches on the following criteria:
+    - Logical coherence and structure
+    - Quality and relevance of evidence or examples
+    - Persuasiveness and clarity
+    - Effectiveness of rebuttals
+    Score each debater out of 10 on each criterion (4 criteria × 10 = 40 points max).
+    Then declare an overall winner with a clear explanation of why they won.
+  expected_output: >
+    A formal judge's verdict containing:
+    1. Scorecards for both the Proposer and Opposer (4 criteria, score out of 10 each)
+    2. A brief commentary on each debater's strengths and weaknesses
+    3. A declared winner with a 2-3 sentence explanation of the deciding factors
+    Formatted as plain text.
+  agent: judge
+  context:
+    - proposer_task
+    - opposer_task
